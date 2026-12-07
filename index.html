@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everest · The Ascent</title>
+<meta name="description" content="Climb Everest in real-time 3D. A cinematic expedition from the Lukla runway to the 8,848 m summit, through the Icefall, the death zone, and the ledger of what the mountain costs. A solo expedition by Suraj Viregaonkar.">
+<meta name="theme-color" content="#0b0d12">
+<meta name="author" content="Suraj Viregaonkar">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7CTLFNHE7N"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7CTLFNHE7N');
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Everest · The Ascent","url":"https://everest.suraj.work/","image":"https://everest.suraj.work/og.jpg","description":"A cinematic expedition in real-time 3D, from the Lukla runway to the 8,848 m summit and the ledger of what the mountain costs.","author":{"@type":"Person","name":"Suraj Viregaonkar","email":"mailto:viregaonkar@gmail.com","url":"https://suraj.work","jobTitle":"Product Designer & Product Manager","sameAs":["https://suraj.work","https://www.linkedin.com/in/viregaonkar"]},"creator":{"@type":"Person","name":"Suraj Viregaonkar","url":"https://suraj.work"},"copyrightHolder":{"@type":"Person","name":"Suraj Viregaonkar"},"copyrightYear":2026}
+</script>
+<link rel="canonical" href="https://everest.suraj.work/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Everest · The Ascent">
+<meta property="og:title" content="Everest · The Ascent">
+<meta property="og:description" content="A cinematic expedition in real-time 3D, from the Lukla runway to the 8,848 m summit and the ledger of what the mountain costs. By Suraj Viregaonkar.">
+<meta property="og:url" content="https://everest.suraj.work/">
+<meta property="og:image" content="https://everest.suraj.work/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Everest massif at dawn, with the wordmark Everest, the ascent, over labelled peaks Pumori, Nuptse, Everest and Lhotse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Everest · The Ascent">
+<meta name="twitter:description" content="A cinematic expedition in real-time 3D, from the Lukla runway to the 8,848 m summit and the ledger of what the mountain costs. By Suraj Viregaonkar.">
+<meta name="twitter:image" content="https://everest.suraj.work/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23070b12'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='%23d8b787'>%E2%9C%A6</text></svg>">
+<link rel="preload" href="/assets/heightmap.png" as="fetch" media="(pointer: fine)">
+<link rel="preload" href="/assets/hm_detail.png" as="fetch" media="(pointer: fine)">
+<link rel="preload" href="/assets/tex_base.webp" as="fetch" media="(pointer: fine)">
+<link rel="preload" href="/assets/tex_detail.webp" as="fetch" media="(pointer: fine)">
+<link rel="preload" href="/assets/nrm_detail.webp" as="fetch" media="(pointer: fine)">
+<link rel="preload" href="/fonts/NeueProtest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/BigShouldersDisplay-800.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/assets/index-CHA_UQIA.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/engine-CxU5Eiew.js">
+  <link rel="modulepreload" crossorigin href="/assets/ledgerdata-Bjijsz6v.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BMAKPRs1.css">
+</head>
+<body>
+<script>if(matchMedia('(hover: none) and (pointer: coarse)').matches)document.body.classList.add('mobile');</script>
+<div id="mobilegate">
+  <div class="mgin">
+    <p class="mgeyebrow">SAGARMATHA · CHOMOLUNGMA · <b>THE THIRD POLE</b></p>
+    <h1 class="mgt">Everest</h1>
+    <div class="mgst">the ascent</div>
+  </div>
+  <div class="mgcard">
+    <span class="mgcard-ic"><svg class="mgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20h8"/><path d="M12 17v3"/><path d="M6 13.5l3-3.6 2.4 2.8 2-2.5 3.6 3.8"/></svg></span>
+    <div class="mgcopy">
+      <p class="mgh">Open on a desktop</p>
+      <p class="mgsub">The 3D climb runs on desktop only.</p>
+    </div>
+  </div>
+  <div class="mgfoot">
+    <button class="mglink" type="button">Read the ledger on this phone <span class="mgar">→</span></button>
+    <p class="mgnote">27.99° N · 86.93° E</p>
+  </div>
+</div>
+
+<div id="gl" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="veil" role="button" tabindex="0" aria-label="Begin the ascent">
+  <div class="mark">✦</div>
+  <div class="t">Everest</div>
+  <div class="st">the ascent</div>
+  <div class="bar"><i style="transform:scaleX(0)"></i></div>
+  <div class="s">PREPARING TERRAIN · 27.99° N · 86.93° E</div>
+  <div class="go"><svg class="pi" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></svg>BEGIN THE ASCENT</div>
+  <div class="sndh">BEST WITH SOUND ON</div>
+</div>
+
+<div id="progress" aria-hidden="true"></div>
+<nav id="rail" aria-label="Expedition stages"></nav>
+
+<div id="hud" aria-hidden="true">
+  <div class="cell alt"><div class="k">ALTITUDE M</div><div class="v" id="hAlt">2,860</div></div>
+  <div class="cell o2"><div class="k">O₂ VS SEA LVL</div><div class="v" id="hO2">73<small>%</small></div></div>
+  <div class="cell"><div class="k">EST TEMP °C</div><div class="v" id="hTmp">−4</div></div>
+  <div class="cell"><div class="k">TRAIL KM</div><div class="v" id="hKm">0</div></div>
+  <div class="cell"><div class="k" id="kTime">LOCAL TIME</div><div class="v" id="hTime">06:18</div></div>
+  <div class="cell day"><div class="k">EXPEDITION</div><div class="v" id="hDay">Day 1</div></div>
+</div>
+<div id="tools">
+  <button id="explore" aria-pressed="false" title="Free-fly the mountain (E)">
+    <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16l2 -6l6 -2l-2 6l-6 2" /> <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 3l0 2" /> <path d="M12 19l0 2" /> <path d="M3 12l2 0" /> <path d="M19 12l2 0" /></svg>
+    <span>FREE FLIGHT</span><kbd class="kc">E</kbd></button>
+  <button id="snd" aria-pressed="false" title="Toggle soundscape">
+    <svg class="bi v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" /> <path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" /> <path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" /> <path d="M3 3l18 18" /></svg>
+    <svg class="bi v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></svg>
+    <span class="l"><i class="l-off">SOUND OFF</i><i class="l-on">SOUND ON</i></span><kbd class="kc">M</kbd></button>
+  <button id="filmTool" title="Sit back. The mountain plays itself">
+    <svg class="bi" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></svg>
+    <span>EXPERIENCE</span></button>
+  <button id="perfBtn" title="Performance settings" aria-label="Performance settings" aria-expanded="false" aria-controls="perf">
+    <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg></button>
+</div>
+<div id="perf" role="dialog" aria-label="Performance settings" hidden>
+  <div class="ph"><span>PERFORMANCE</span></div>
+  <div class="prow"><span class="pl">Mode</span>
+    <div class="seg" id="perfMode"><button data-v="auto">Auto</button><button data-v="manual">Manual</button></div></div>
+  <div class="pdiv"></div>
+  <div class="prow"><span class="pl">Resolution</span>
+    <div class="seg" id="perfRes"><button data-v="0.75">0.75×</button><button data-v="1">1.0×</button><button data-v="1.25">1.25×</button><button data-v="1.5">1.5×</button></div></div>
+  <div class="prow"><span class="pl">Anti-alias</span>
+    <div class="seg" id="perfMsaa"><button data-v="0">Off</button><button data-v="2">2×</button><button data-v="4">4×</button></div></div>
+  <div class="prow"><span class="pl" id="plGr">God rays</span><button class="tgl" id="perfGr" role="switch" aria-checked="true" aria-labelledby="plGr"></button></div>
+  <div class="prow"><span class="pl" id="plBloom">Bloom / grade</span><button class="tgl" id="perfBloom" role="switch" aria-checked="true" aria-labelledby="plBloom"></button></div>
+  <div class="prow"><span class="pl" id="plMist">Valley mist</span><button class="tgl" id="perfMist" role="switch" aria-checked="true" aria-labelledby="plMist"></button></div>
+  <div class="prow"><span class="pl" id="plSea">Cloud sea <svg fill="currentColor" stroke="none" class="plock" viewBox="0 0 24 24" aria-label="locked"><path d="M12 2a5 5 0 0 1 5 5v3a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3v-3a5 5 0 0 1 5 -5m0 12a2 2 0 0 0 -1.995 1.85l-.005 .15a2 2 0 1 0 2 -2m0 -10a3 3 0 0 0 -3 3v3h6v-3a3 3 0 0 0 -3 -3" /></svg></span><button class="tgl" id="perfSea" role="switch" aria-checked="true" aria-disabled="true" aria-labelledby="plSea" tabindex="-1"></button></div>
+  <div class="pdiv"></div>
+  <div class="prow"><span class="pl" id="plFrost">Frost / glass</span><button class="tgl" id="perfFrost" role="switch" aria-checked="true" aria-labelledby="plFrost"></button></div>
+  <div class="pnote">Auto adapts to your device.</div>
+</div>
+
+<div id="chapter" aria-hidden="true"><span class="cnum">I</span><span class="cname">Flight to Lukla</span></div>
+<div id="cine" aria-hidden="true"><div class="b bt"></div><div class="b bb"></div></div>
+<div id="filmctl">
+  <button id="filmSnd" class="fsolo" aria-label="Toggle sound">
+    <svg class="bi v-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" /> <path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" /> <path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" /> <path d="M3 3l18 18" /></svg>
+    <svg class="bi v-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></svg></button>
+  <div class="fgrp" role="group" aria-label="Transport">
+    <button id="filmBack" aria-label="Back 10 seconds">−10</button>
+    <button id="filmPause" aria-label="Pause the film"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M9 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z"/><path d="M17 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z"/></svg></button>
+    <button id="filmFwd" aria-label="Forward 10 seconds">+10</button>
+  </div>
+  <div id="filmSpeed" class="fgrp" role="group" aria-label="Playback speed">
+    <button data-x="0.5">½×</button>
+    <button data-x="1" class="on">1×</button>
+    <button data-x="2">2×</button>
+    <button data-x="4">4×</button>
+  </div>
+  <div id="filmSeek" role="slider" tabindex="0" aria-label="Seek the journey" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tr"><i></i></div></div>
+  <button id="filmExit" aria-label="Exit film">Exit<kbd class="kc">ESC</kbd></button>
+</div>
+<div id="expnote" aria-hidden="true">
+  <span class="et">FREE FLIGHT</span>
+  <span class="ek"><b>MOUSE</b>look</span>
+  <span class="ek"><b>WASD</b>move</span>
+  <span class="ek"><b>SPACE</b>up</span>
+  <span class="ek"><b>SHIFT</b>boost</span>
+  <span class="ek"><b>ESC</b>exit</span>
+</div>
+<div id="todguide" aria-hidden="true">
+  <span class="tgh">TIME OF DAY</span>
+  <span class="tgk" data-k="1"><b>1</b>Dawn</span>
+  <span class="tgk" data-k="2"><b>2</b>Golden</span>
+  <span class="tgk" data-k="3"><b>3</b>Noon</span>
+  <span class="tgk" data-k="4"><b>4</b>Dusk</span>
+  <span class="tgk" data-k="5"><b>5</b>Night</span>
+</div>
+
+<main>
+<section class="stage" id="s0">
+  <div class="card">
+    <div class="hin">
+      <p class="eyebrow">SAGARMATHA · CHOMOLUNGMA · <b>THE THIRD POLE</b></p>
+      <h1>Everest</h1>
+      <div class="sub">the ascent</div>
+      <div class="herocta">
+        <button id="filmBtn"><svg class="pi" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></svg>Experience</button>
+        <span class="orscroll">or scroll</span>
+      </div>
+      <div class="hcred">IMAGINED BY <b>SURAJ VIREGAONKAR</b> · CLIMBED BY YOU</div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" id="s1">
+  <div class="card">
+    <p class="eyebrow">STAGE I · GATEWAY · <b>2,860 M</b></p>
+    <h2>Flight to <em>Lukla</em></h2>
+    <p>Nearly every expedition begins on a <strong>527-metre strip of tarmac tilted 12%</strong> into a mountainside. Tenzing–Hillary Airport has no go-around: a wall of rock at one end of the runway, a 600-metre drop at the other. Pilots get one attempt.</p>
+    <p>From here the road ends. Everything an expedition needs, from food and fuel to ropes and oxygen, moves up-valley on the backs of porters, yaks and dzos.</p>
+    <ul class="chips"><li><b>527 m</b> runway · 12% slope</li><li>No go-around</li><li>Day 1 · late March</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Built</th><td><b>1964</b>, by Sir Edmund Hillary’s Himalayan Trust, on land he bought from local farmers</td></tr>
+      <tr><th>Reputation</th><td>Routinely rated the <b>most dangerous commercial airport</b> in the world</td></tr>
+      <tr><th>Worst day</th><td>2008. Yeti Airlines Flight 103 crashed on approach; <b>18 died</b></td></tr>
+      <tr><th>The alternative</th><td>A 6–8 day walk-in from Jiri, the classic approach march before the airstrip existed</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s2">
+  <div class="card">
+    <p class="eyebrow">STAGE II · KHUMBU VALLEY · <b>3,440 M</b></p>
+    <h2>Namche <em>Bazaar</em></h2>
+    <p>Two days up the Dudh Koshi gorge, across the high Hillary Suspension Bridge, the trail switchbacks 600 vertical metres to the amphitheatre town of Namche: <strong>the Sherpa capital</strong> and the last real market before the mountain.</p>
+    <p>Acclimatisation starts here, and it is not optional. Above 2,500 m the body begins building extra red blood cells; the rule is <strong>climb high, sleep low</strong>, gaining no more than ~500 m of sleeping altitude a day.</p>
+    <ul class="chips"><li><b>62 km</b> trek to Base Camp</li><li>Climb high, sleep low</li><li>O₂ <b>66%</b> of sea level</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Population</th><td>≈ <b>1,600</b> permanent, swelling several-fold every spring season</td></tr>
+      <tr><th>Heritage</th><td>Centuries-old trading post: Tibetan salt over the Nangpa La for lowland grain</td></tr>
+      <tr><th>This day’s gain</th><td><b>+800 m</b> from Phakding, the trek’s hardest single climb</td></tr>
+      <tr><th>Services</th><td>Gear shops, bakeries, ATMs, and the Khumbu’s helicopter-rescue hub</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s3">
+  <div class="card">
+    <p class="eyebrow">STAGE III · TENGBOCHE · <b>3,867 M</b></p>
+    <h2>The <em>blessing</em></h2>
+    <p>On a ridge with the finest view in the Khumbu stands Tengboche Monastery, the largest in the region. Expeditions stop here for a <strong>puja blessing</strong>; many Sherpas will not set foot in the Icefall without one.</p>
+    <p>Across the valley rises <strong>Ama Dablam (6,812 m)</strong>, “the mother’s necklace.” Everest itself appears ahead for the first time, a dark pyramid trailing its plume of jet-stream cloud.</p>
+    <ul class="chips"><li>Puja ceremony</li><li>Ama Dablam <b>6,812 m</b></li><li>Day 4</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Founded</th><td><b>1916</b> by Lama Gulu. Flattened by the 1934 earthquake, burned in 1989, rebuilt both times</td></tr>
+      <tr><th>The ritual</th><td>The lama reads the mountain’s omens; rice, juniper smoke and blessed rope for the Icefall</td></tr>
+      <tr><th>Festival</th><td>Mani Rimdu each autumn: masked dances celebrating Buddhism’s arrival in Khumbu</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s4">
+  <div class="card">
+    <p class="eyebrow">STAGE IV · THE HIGH VALLEY · <b>4,940 M</b></p>
+    <h2>Above the <em>treeline</em></h2>
+    <p>Past Dingboche the last trees vanish and the world turns to rock, ice and wind. At <strong>Thukla Pass (4,830 m)</strong> the trail threads a field of stone chortens, memorials to climbers who never came home. Every climber walks through their own possible future here.</p>
+    <p>Roughly <strong>half of all trekkers feel altitude sickness</strong> on this stretch. For its severe forms, HAPE and HACE, the only cure is immediate descent.</p>
+    <ul class="chips"><li>Memorial cairns · <b>4,830 m</b></li><li>~50% experience AMS</li><li>O₂ <b>55%</b> of sea level</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>The memorials</th><td><b>100+</b> chortens, including Scott Fischer (1996 storm) and Babu Chiri Sherpa</td></tr>
+      <tr><th>Field hospital</th><td>Pheriche clinic below the pass, run by the Himalayan Rescue Association since <b>1973</b></td></tr>
+      <tr><th>Warning signs</th><td>Ataxia, confusion, a cough with froth. HACE and HAPE can kill within hours</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s5">
+  <div class="card">
+    <p class="eyebrow">STAGE V · BASE CAMP · <b>5,364 M</b></p>
+    <h2>The tent <em>city</em></h2>
+    <p>Base Camp sits on the rubble-covered ice of the <strong>Khumbu Glacier itself</strong>, ice that creeps about a metre a day, so the camp cracks, tilts and shifts beneath a thousand-plus residents at peak season.</p>
+    <p>Expeditions live here for <strong>six to eight weeks</strong>, making acclimatisation rotations up the mountain and back. The air already holds barely half the oxygen of sea level, and the climbing hasn’t started.</p>
+    <ul class="chips"><li><b>1,000+</b> residents in season</li><li>Glacier moves ~1 m/day</li><li>Day 9 · O₂ <b>53%</b></li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>First used</th><td>The <b>1952 Swiss expedition</b> pioneered this camp and most of today’s route</td></tr>
+      <tr><th>Medicine</th><td><b>Everest ER</b>, the world’s highest emergency room, staffed every season since 2003</td></tr>
+      <tr><th>Darkest day</th><td>25 April <b>2015</b>: earthquake avalanche off Pumori killed <b>18+ here</b>, the mountain’s deadliest single day</td></tr>
+      <tr><th>Logistics</th><td>Every barrel, generator and tomato arrives by yak or helicopter</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage danger" id="s6">
+  <div class="card">
+    <p class="eyebrow">STAGE VI · KHUMBU ICEFALL · <b>5,486 M</b></p>
+    <h2>The <em>gauntlet</em>, at 4 a.m.</h2>
+    <p>The first climbing is the most dangerous: 600 vertical metres of collapsing glacier, <strong>seracs the size of apartment blocks</strong> that topple without warning. The <strong>Icefall Doctors</strong> rebuild the route of ropes and aluminium ladders all season long.</p>
+    <p>Climbers move through between <strong>3 and 5 a.m.</strong>, the hour you see here, while the ice is frozen stiff. In 2014 a single serac collapse killed 16 Nepali mountain workers.</p>
+    <ul class="chips"><li>Crossing starts <b>~3 AM</b></li><li>~20 ladder crossings</li><li>Deadliest zone of the route</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Death toll</th><td>≈ <b>50 lives</b>, more than any other section of the south route</td></tr>
+      <tr><th>2014 collapse</th><td>A hanging serac released at 6:45 a.m.; <b>16 Sherpas died</b>, ending the season</td></tr>
+      <tr><th>Icefall Doctors</th><td>~8 specialists, paid by the SPCC, who fix and re-fix the ladder route daily</td></tr>
+      <tr><th>Speed rule</th><td>Guides allow <b>3–4 hours maximum</b> in the fall, with no resting under seracs</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s7">
+  <div class="card">
+    <p class="eyebrow">STAGE VII · CAMP I · <b>6,065 M</b></p>
+    <h2>The valley of <em>silence</em></h2>
+    <p>Above the Icefall opens the <strong>Western Cwm</strong>, a hanging glacial valley walled by Everest, Lhotse and Nuptse. Windless and snow-white, it is a solar oven: on a clear noon it can feel like <strong>+35 °C</strong>; the same night falls to <strong>−20 °C</strong>.</p>
+    <p>The floor is a maze of hidden crevasses: some spanned by ladders, some big enough to swallow a bus. Everyone moves roped, all the time.</p>
+    <ul class="chips"><li>+35° → −20 °C in one day</li><li>Hidden crevasse fields</li><li>O₂ <b>47%</b> of sea level</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Named</th><td><b>1921</b>, by George Mallory. “Cwm” is Welsh for a glacial valley</td></tr>
+      <tr><th>Crevasse depth</th><td>Up to <b>~100 m</b>; the Cwm’s central crack forces a wide detour most years</td></tr>
+      <tr><th>Temperature swing</th><td>Over <b>50 °C</b> between noon radiation and pre-dawn cold</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s8">
+  <div class="card">
+    <p class="eyebrow">STAGE VIII · CAMP II · <b>6,400 M</b></p>
+    <h2>Advanced <em>base</em></h2>
+    <p>At the head of the Cwm, beneath Nuptse’s wall, Camp II is the expedition’s forward home, <strong>the last camp with cook tents and hot meals</strong>. From here on it’s melted snow and freeze-dried rations.</p>
+    <p>Through April, Sherpa teams shuttle loads of oxygen, tents and rope between here and the high camps, many making the round trip through the Icefall <strong>a dozen times or more</strong>.</p>
+    <ul class="chips"><li>Last hot kitchen</li><li>Rotations · ~Day 20</li><li>O₂ <b>45%</b> of sea level</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Function</th><td>Advanced Base Camp, occupied for <b>~4 weeks</b> of rotations before the summit push</td></tr>
+      <tr><th>Rescue ceiling</th><td>Helicopter long-line rescues now reach here; the record sling rescue is <b>~7,800 m</b> (2013)</td></tr>
+      <tr><th>Load carries</th><td>A summit client’s support chain moves <b>hundreds of kilos</b> of gear through the Icefall</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage danger" id="s9">
+  <div class="card">
+    <p class="eyebrow">STAGE IX · LHOTSE FACE · <b>7,160 M</b></p>
+    <h2>The blue ice <em>wall</em></h2>
+    <p>The Cwm dead-ends into the <strong>Lhotse Face: 1,100 metres of glassy blue ice at 40–50°</strong>. Climbers ascend clipped to fixed lines, front-points and one jumar at a time; an unclipped slip here is almost always fatal.</p>
+    <p>Camp III is cut into the face itself: tents on ice ledges, roped in even while sleeping. Most climbers <strong>start bottled oxygen here</strong>.</p>
+    <ul class="chips"><li>40–50° blue ice</li><li>Bottled O₂ begins</li><li>O₂ <b>40%</b> of sea level</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>Lhotse itself</th><td>Fourth-highest mountain on Earth (8,516 m), first climbed in <b>1956</b> by the Swiss</td></tr>
+      <tr><th>Camp III</th><td>Ledges chopped from the ice at <b>7,160 m</b>, clipped to the line even inside the tent</td></tr>
+      <tr><th>The rule</th><td>Two carabiners: <b>never both unclipped</b> at an anchor change</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage danger" id="s10">
+  <div class="card">
+    <p class="eyebrow">STAGE X · SOUTH COL · <b>7,906 M</b></p>
+    <h2>Edge of the <em>death zone</em></h2>
+    <p>Over the <strong>Yellow Band</strong> of limestone and the rocky <strong>Geneva Spur</strong>, the route tops out on the South Col, a wind-scoured saddle between Everest and Lhotse, littered with the shredded tents of seasons past. The sun is setting; the push begins near midnight.</p>
+    <p>For most of the year the <strong>jet stream hammers this col at 160+ km/h</strong>. Teams wait for the brief mid-May window when it lifts north.</p>
+    <ul class="chips"><li>Winds <b>160+ km/h</b></li><li>Mid-May weather window</li><li>Day 47 · O₂ <b>36%</b></li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>First reached</th><td><b>1952</b>. Raymond Lambert and Tenzing Norgay pushed on to ~8,595 m before turning back</td></tr>
+      <tr><th>Weather station</th><td>The world’s highest, at <b>8,810 m</b> on Bishop Rock just above, installed in 2022</td></tr>
+      <tr><th>Named features</th><td>Geneva Spur honours those Swiss pioneers; the Yellow Band is 400-million-year-old seabed limestone</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage danger" id="s11">
+  <div class="card">
+    <p class="eyebrow">STAGE XI · THE DEATH ZONE · <b>8,000 M +</b></p>
+    <h2>Where the body <em>dies</em></h2>
+    <p>Above 8,000 metres <strong>no human can acclimatise</strong>. Digestion shuts down, the brain swells, judgment blurs, and exposed skin frostbites in minutes. Every hour spent here, the body is consuming itself.</p>
+    <p>Summit teams leave the Col at <strong>10–11 p.m., climbing through the night</strong> by headlamp, a chain of lights on the black face, reaching the Balcony at 8,400 m in the small hours.</p>
+    <ul class="chips"><li>No recovery above 8,000 m</li><li>Departure <b>~11 PM</b></li><li>−35 °C windchill · Day 48</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>The term</th><td>Coined in <b>1953</b> by expedition doctor Édouard Wyss-Dunant: “the lethal zone”</td></tr>
+      <tr><th>Who remains</th><td>≈ <b>200 climbers</b> still lie above 8,000 m; recovery is too dangerous</td></tr>
+      <tr><th>Oxygen math</th><td>A climber burns <b>2–3 bottles</b> on summit day; each lasts ~6 hours at 2 L/min</td></tr>
+      <tr><th>1996, here</th><td>The May storm chronicled in <i>Into Thin Air</i> killed <b>8 in one night</b> between here and the summit</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage danger" id="s12">
+  <div class="card">
+    <p class="eyebrow">STAGE XII · THE RIDGE · <b>8,749 M</b></p>
+    <h2>South Summit &amp; the <em>Step</em></h2>
+    <p>From the South Summit the route becomes a <strong>corniced knife-edge</strong>: a 3,000-metre drop down the Kangshung Face to the right, 2,400 metres into Nepal on the left. Then the <strong>Hillary Step (8,790 m)</strong>, reshaped by the 2015 earthquake, still passes only one climber at a time.</p>
+    <p>In the record 2019 season, <strong>more than 300 people summited in a single day</strong>, and hours spent queueing here are hours of oxygen burned.</p>
+    <ul class="chips"><li>Hillary Step <b>8,790 m</b></li><li>One climber at a time</li><li>Queues cost oxygen</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>First reached</th><td>South Summit: <b>26 May 1953</b>, Bourdillon &amp; Evans, 100 m short and out of oxygen</td></tr>
+      <tr><th>The Step</th><td>A 12 m rock problem at 8,790 m; partially collapsed in the <b>2015</b> earthquake</td></tr>
+      <tr><th>The photo</th><td>2019. Nirmal Purja’s image of <b>200+ climbers queued</b> on this ridge went worldwide</td></tr>
+      <tr><th>Exposure</th><td>Kangshung Face drop: <b>~3,000 m</b>. Cornices overhang it invisibly</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section class="stage" id="s13">
+  <div class="card">
+    <p class="eyebrow">STAGE XIII · SUMMIT · <b>8,848.86 M</b></p>
+    <h2>The roof of the <em>world</em></h2>
+    <p>The summit is a snow platform <strong>about the size of two ping-pong tables</strong>, strung with prayer flags, with the curve of the Himalaya below: Makalu, Kangchenjunga, Cho Oyu, and Lhotse fourth-highest on Earth, almost underfoot. Sunrise, Day 49.</p>
+    <p><strong>Edmund Hillary and Tenzing Norgay stood here first at 11:30 a.m. on 29 May 1953.</strong> Most climbers stay under twenty minutes, because <strong>most deaths on Everest happen on the way down</strong>.</p>
+    <ul class="chips"><li>First ascent <b>29 May 1953</b></li><li>~15 min on top</li><li>Descent = most dangerous</li></ul>
+    <details class="fd"><summary>Field data</summary><table>
+      <tr><th>First ascent</th><td><b>29 May 1953</b>. Edmund Hillary &amp; Tenzing Norgay, 11:30 a.m., via this route</td></tr>
+      <tr><th>First woman</th><td>Junko Tabei, <b>1975</b>, twelve days after surviving an avalanche at Camp II</td></tr>
+      <tr><th>Without oxygen</th><td>Messner &amp; Habeler, <b>1978</b>. Thought physiologically impossible until they did it</td></tr>
+      <tr><th>First winter</th><td>Wielicki &amp; Cichy, <b>17 February 1980</b> (Polish expedition)</td></tr>
+      <tr><th>Most ascents</th><td>Kami Rita Sherpa: <b>32</b>, the latest in May 2026</td></tr>
+      <tr><th>Youngest / oldest</th><td>Jordan Romero, <b>13</b> (2010) · Yuichiro Miura, <b>80</b> (2013)</td></tr>
+      <tr><th>Fastest</th><td>Base Camp to summit in <b>10 h 56 m</b>. Lakpa Gelu Sherpa, 2003</td></tr>
+    </table></details>
+  </div>
+</section>
+
+<section id="epi">
+  <p class="eyebrow">EPILOGUE · <b>THE LEDGER</b></p>
+  <h2>What the mountain <em>costs</em></h2>
+  <p class="lede">Seventy-plus years after the first ascent, Everest remains an equation of money, weather, oxygen and luck, solved a few hundred times each May, and sometimes not solved at all.</p>
+  <p class="srcline">Figures from the <a href="https://www.himalayandatabase.com" target="_blank" rel="noopener">Himalayan Database</a>, Nepal's Ministry of Tourism, operator reports and the season records of <a href="https://www.alanarnette.com" target="_blank" rel="noopener">Alan Arnette</a>. <a href="#sources">Full sources</a></p>
+  <div id="stats">
+    <div class="tile"><div class="k">Metres high</div><div class="n">8,848<em>.86</em></div><div class="d">2020 joint China–Nepal survey</div></div>
+    <div class="tile"><div class="k">First ascent</div><div class="n">1953</div><div class="d">Hillary &amp; Tenzing, via the South Col</div></div>
+    <div class="tile"><div class="k">Total summits</div><div class="n">12,000<em>+</em></div><div class="d">by ~6,600 people since 1953</div></div>
+    <div class="tile"><div class="k">Lives lost</div><div class="n">340<em>+</em></div><div class="d">one death per ~35 summits</div></div>
+    <div class="tile"><div class="k">Permit alone</div><div class="n">$15<em>K</em></div><div class="d">Nepal’s spring royalty per climber from September 2025 (was $11K)</div></div>
+    <div class="tile"><div class="k">Typical cost</div><div class="n">$50–150<em>K</em></div><div class="d">guided climb, all-in</div></div>
+    <div class="tile"><div class="k">Expedition days</div><div class="n">~60</div><div class="d">mostly spent acclimatising</div></div>
+    <div class="tile"><div class="k">Oxygen at summit</div><div class="n">33<em>%</em></div><div class="d">of sea-level oxygen per breath</div></div>
+    <div class="tile"><div class="k">km/h jet stream</div><div class="n">175<em>+</em></div><div class="d">the summit sits in the jet stream most of the year</div></div>
+    <div class="tile"><div class="k">Days of calm</div><div class="n">~14</div><div class="d">the May window, when nearly every summit happens</div></div>
+  </div>
+
+  <h3>Seventy years on the mountain</h3>
+  <p class="note nomob">HOVER FOR ANY YEAR · MARKED YEARS CARRY A STORY · COUNTS APPROXIMATE (HIMALAYAN DATABASE &amp; PRESS REPORTS)</p>
+  <div class="dash">
+    <div class="chartbox s8 o1 nomob"><div class="t"><svg class="hi" style="color:#8fd8ec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" /> <path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" /> <path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" /> <path d="M4 20h14" /></svg>SUMMITS PER YEAR · 1953–2024</div><div class="ec" id="ecSum" role="img" aria-label="Bar chart of summits per year, 1953 to 2024. A handful annually through the 1970s, climbing past 500 a year after 2000 and peaking near 880 in 2019."></div></div>
+    <div class="chartbox s8 o4 nomob"><div class="t"><svg class="hi" style="color:#e0565c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8l4 -16l3 8h4" /></svg>DEATHS PER YEAR · 1953–2024</div><div class="ec" id="ecDie" role="img" aria-label="Bar chart of deaths per year, 1953 to 2024, mostly in the low single digits with sharp spikes in the 1996 storm, the 2014 icefall and the 2015 earthquake."></div></div>
+
+    <div class="s4 o2 stack2">
+      <div class="chartbox strip gasx">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546" /></svg>ON GAS</div>
+      <div class="sv">98<em>%</em></div>
+      <div class="ticks" role="img" aria-label="Forty-nine of fifty climbers use bottled oxygen; one does not"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+      <div class="sd">climb on bottled oxygen. <b>Only 1 in 50</b> has ever summited without it</div>
+    </div>
+
+    <div class="chartbox strip workx">
+      <div class="t"><svg class="hi" style="color:#8fd8ec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg>THE WORKFORCE</div>
+      <div class="sv">~50<em>%</em></div>
+      <div class="split" role="img" aria-label="Half of all summits are by Sherpa climbers, half by everyone else">
+        <span class="sa"></span><span class="sb"></span>
+      </div>
+      <div class="skey"><span class="ka">Sherpa climbers</span><span class="kb">everyone else</span></div>
+      <div class="sd">of all summits are Sherpa: fixing ropes, carrying loads, guiding clients</div>
+    </div>
+    </div>
+
+    <div class="chartbox s6 o8">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3" /> <path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" /> <path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598" /> <path d="M3 6v10c0 .888 .772 1.45 2 2" /> <path d="M3 11c0 .888 .772 1.45 2 2" /></svg>THE PRICE, ITEMISED · TYPICAL GUIDED CLIMB</div>
+      <div class="ec" id="ecPrice" role="img" aria-label="Bar chart itemising a typical guided climb, roughly 50 to 150 thousand dollars, split across the permit, guiding and Sherpa support, oxygen, and logistics."></div>
+    </div>
+    <div class="chartbox s6 danger o9">
+      <div class="t"><svg class="hi" style="color:#e0565c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /> <path d="M12 16h.01" /></svg>HOW THE MOUNTAIN KILLS · SHARE OF DEATHS</div>
+      <div class="ec" id="ecKills" role="img" aria-label="Bar chart of the share of deaths by cause, led by falls, avalanche and altitude illness, followed by exposure and exhaustion."></div>
+    </div>
+
+    <div class="callout s12 o10">
+      <div class="cl">
+        <div class="cn">56<em>%</em></div>
+        <div class="ct"><b>Most who die high, die coming down.</b> Above 8,000 m, most deaths come after the summit. The top is halfway.</div>
+      </div>
+      <div class="cbar"><span class="up" style="width:44%">ON THE WAY UP · 44%</span><span class="dn" style="width:56%">ON THE DESCENT · 56%</span></div>
+    </div>
+
+    <div class="chartbox tline s12 o11 nomob">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /></svg>SUMMIT DAY · HOUR BY HOUR · SOUTH COL ROUTE</div>
+      <div class="tl">
+        <div class="ev"><b>23:00</b><span>Leave the South Col by headlamp</span></div>
+        <div class="ev"><b>01:30</b><span>The Balcony, 8,400 m. First oxygen bottle swap</span></div>
+        <div class="ev"><b>04:00</b><span>South Summit. The ridge ahead</span></div>
+        <div class="ev"><b>05:00</b><span>The Hillary Step. One climber at a time</span></div>
+        <div class="ev"><b>06:30</b><span>The summit. Half the work remains</span></div>
+        <div class="ev dark"><b>11:00</b><span>The turnaround rule: top by now, or turn</span></div>
+        <div class="ev"><b>15:00</b><span>Back on the Col, sixteen hours in the death zone</span></div>
+      </div>
+    </div>
+
+    <div class="chartbox prof s12 o12 nomob">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612" /> <path d="M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2" /></svg>THE CLIMB, TO SCALE · LUKLA → SUMMIT · 76 KM IN, 6 KM UP</div>
+      <div class="ec" id="ecProf" role="img" aria-label="Elevation profile from Lukla at 2,860 m rising over roughly 76 km to the 8,849 m summit, steepening sharply above Base Camp."></div>
+    </div>
+
+    <div class="chartbox funl s8 o13 nomob">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227" /></svg>FROM PERMIT TO SUMMIT · OF EVERY 100 CLIMBERS · APPROX, RECENT SEASONS</div>
+      <svg viewBox="-14 0 990 200" role="img" aria-label="Attrition funnel. Of every 100 climbers granted a spring permit: 98 reach Base Camp, 92 pass the Icefall, 88 reach Camp II, 80 survive the Lhotse Face to Camp III, 74 reach the South Col and the death zone, and 63 stand on the summit.">
+        <defs>
+          <linearGradient id="funG1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(216,183,135,.1)"/><stop offset="1" stop-color="rgba(216,183,135,.24)"/></linearGradient>
+          <linearGradient id="funG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(216,183,135,.14)"/><stop offset="1" stop-color="rgba(226,196,150,.34)"/></linearGradient>
+          <linearGradient id="funG3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(234,207,159,.2)"/><stop offset="1" stop-color="rgba(234,207,159,.5)"/></linearGradient>
+        </defs>
+        <path class="b1" d="M20,17.0 C95,17.0 95,18.4 170,18.4 C245,18.4 245,22.4 320,22.4 C395,22.4 395,25.2 470,25.2 C545,25.2 545,30.6 620,30.6 C695,30.6 695,34.7 770,34.7 C845,34.7 845,42.2 920,42.2 L920,127.8 C845,127.8 845,135.3 770,135.3 C695,135.3 695,139.4 620,139.4 C545,139.4 545,144.8 470,144.8 C395,144.8 395,147.6 320,147.6 C245,147.6 245,151.6 170,151.6 C95,151.6 95,153.0 20,153.0 Z"/>
+        <path class="b2" d="M20,41.0 C95,41.0 95,41.9 170,41.9 C245,41.9 245,44.5 320,44.5 C395,44.5 395,46.3 470,46.3 C545,46.3 545,49.8 620,49.8 C695,49.8 695,52.4 770,52.4 C845,52.4 845,57.3 920,57.3 L920,112.7 C845,112.7 845,117.6 770,117.6 C695,117.6 695,120.2 620,120.2 C545,120.2 545,123.7 470,123.7 C395,123.7 395,125.5 320,125.5 C245,125.5 245,128.1 170,128.1 C95,128.1 95,129.0 20,129.0 Z"/>
+        <path class="b3" d="M20,65.0 C95,65.0 95,65.4 170,65.4 C245,65.4 245,66.6 320,66.6 C395,66.6 395,67.4 470,67.4 C545,67.4 545,69.0 620,69.0 C695,69.0 695,70.2 770,70.2 C845,70.2 845,72.4 920,72.4 L920,97.6 C845,97.6 845,99.8 770,99.8 C695,99.8 695,101.0 620,101.0 C545,101.0 545,102.6 470,102.6 C395,102.6 395,103.4 320,103.4 C245,103.4 245,104.6 170,104.6 C95,104.6 95,105.0 20,105.0 Z"/>
+        <g class="stn" data-tip="<span class='yr'>PERMIT</span><div class='row'><b>100</b> <span class='dim'>climbers granted a spring permit</span></div>"><line x1="20" y1="22" x2="20" y2="163"/>
+          <text class="sn" x="20" y="12">PERMIT</text>
+          <rect class="chip" x="-3" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="20" y="89.5">100</text></g>
+        <g class="stn" data-tip="<span class='yr'>BASE CAMP</span><div class='row'><b>98</b> <span class='dim'>make it to the tents at 5,364 m</span></div>"><line x1="170" y1="22" x2="170" y2="163"/>
+          <text class="sn" x="170" y="12">BASE CAMP</text>
+          <rect class="chip" x="147" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="170" y="89.5">98</text></g>
+        <g class="stn" data-tip="<span class='yr'>THE ICEFALL</span><div class='row'><b>92</b> <span class='dim'>pass the ladders and the seracs</span></div>"><line x1="320" y1="22" x2="320" y2="163"/>
+          <text class="sn" x="320" y="12">THE ICEFALL</text>
+          <rect class="chip" x="297" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="320" y="89.5">92</text></g>
+        <g class="stn" data-tip="<span class='yr'>CAMP II</span><div class='row'><b>88</b> <span class='dim'>reach the Western Cwm</span></div>"><line x1="470" y1="22" x2="470" y2="163"/>
+          <text class="sn" x="470" y="12">CAMP II</text>
+          <rect class="chip" x="447" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="470" y="89.5">88</text></g>
+        <g class="stn" data-tip="<span class='yr'>CAMP III</span><div class='row'><b>80</b> <span class='dim'>survive the Lhotse Face</span></div>"><line x1="620" y1="22" x2="620" y2="163"/>
+          <text class="sn" x="620" y="12">CAMP III</text>
+          <rect class="chip" x="597" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="620" y="89.5">80</text></g>
+        <g class="stn" data-tip="<span class='yr'>SOUTH COL</span><div class='row'><b>74</b> <span class='dim'>enter the death zone</span></div>"><line x1="770" y1="22" x2="770" y2="163"/>
+          <text class="sn" x="770" y="12">SOUTH COL</text>
+          <rect class="chip" x="747" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="770" y="89.5">74</text></g>
+        <g class="stn top" data-tip="<span class='yr'>THE SUMMIT</span><div class='row'><b>63</b> <span class='dim'>stand on top, about two in three</span></div>"><line x1="920" y1="22" x2="920" y2="163"/>
+          <text class="sn" x="920" y="12">THE SUMMIT</text>
+          <rect class="chip" x="897" y="73" width="46" height="24" rx="8"/>
+          <text class="sv" x="920" y="89.5">63</text></g>
+      </svg>
+    </div>
+
+    <div class="chartbox radar s4 o15 nomob">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" /></svg>TWO ERAS, ONE MOUNTAIN</div>
+      <div class="leg"><i style="background:#d8b787"></i>1953 · THE PIONEERS<i style="background:#8fd8ec"></i>TODAY · THE COMMERCIAL ERA</div>
+      <div class="ec" id="ecRadar" role="img" aria-label="Radar chart contrasting the 1953 pioneers with today's commercial era across measures such as summit numbers, oxygen use, cost and crowding."></div>
+    </div>
+
+    <div class="chartbox odds s4 o14">
+      <div class="t"><svg class="hi" style="color:#e0565c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>THE ODDS</div>
+      <div class="ogrid" id="odds"></div>
+      <div class="on"><b>1 in 35</b><span>One death for every 35 summits.<em>In the 1980s, it was 1 in 6.</em></span></div>
+    </div>
+    <div class="chartbox big s4 o3">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" /></svg>THE BUSIEST DAY</div>
+      <div class="bn">354</div>
+      <div class="bd">SUMMITS · 23 MAY 2019</div>
+      <div class="rd">More people stood on top in one morning than in the route&rsquo;s first three decades, part of the same crowded window that produced the queue photograph.</div>
+    </div>
+
+    <div class="chartbox scat s8 o16 nomob">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M14 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M10 7.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0" /></svg>THE FOURTEEN 8,000ERS · HEIGHT VS DEADLINESS · APPROX</div>
+      <div class="leg skey"><i class="k1"></i>500<i class="k2"></i>2,000<i class="k3"></i>10,000 ASCENTS<span class="ramp"></span>COLOUR FOLLOWS DEADLINESS<span class="dsh"></span>PAST THE DASH, 1 IN 10 WHO SUMMIT DIES</div>
+      <div class="ec" id="ecScat" role="img" aria-label="Scatter plot of the fourteen 8,000 m peaks by height against deadliness; Everest is the tallest while Annapurna and K2 are the deadliest per summit."></div>
+    </div>
+
+    <div class="chartbox wmapc s12 o17">
+      <div class="t"><svg class="hi" style="color:#8fd8ec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /></svg>THE PULL OF THE MOUNTAIN · WHERE CLIMBERS COME FROM</div>
+      <div class="wm-grid">
+        <div>
+          <div class="wmwrap"><svg id="wmap" viewBox="0 0 1000 470" aria-hidden="true"></svg><div class="evmark"><i></i><span>SAGARMATHA · 27.99° N · 86.93° E</span></div></div>
+        </div>
+        <div class="wm-side">
+          <div class="st">FOREIGN PERMITS · TOP ORIGINS · APPROX</div>
+          <div class="ec" id="ecNat" role="img" aria-label="Chart of the nations that have put the most climbers on the summit, led by Nepal, followed by countries including the United States, China, the United Kingdom and India."></div>
+          <p class="wm-note">Seventy-plus nations have stood on the summit. Each top origin wears its own colour on the map; this list is the key.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="climber" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="3"/><path d="M12 8.6c-3.1 0-5.2 2.1-5.2 5.2V21h3.4v-5.6h3.6V21h3.4v-7.2c0-3.1-2.1-5.2-5.2-5.2z"/></symbol></svg>
+
+  <h3>The record book</h3>
+  <p class="note">MOMENTS THAT DEFINED THE MOUNTAIN · GOLD FOR FIRSTS, RED FOR THE DARK YEARS</p>
+  <div class="chartbox tline">
+    <div class="tl">
+      <div class="ev"><b>1953</b><span>First ascent: Hillary &amp; Tenzing Norgay</span></div>
+      <div class="ev"><b>1963</b><span>West Ridge traverse by Hornbein &amp; Unsoeld</span></div>
+      <div class="ev"><b>1975</b><span>Junko Tabei, the first woman</span></div>
+      <div class="ev"><b>1978</b><span>Messner &amp; Habeler climb it without oxygen</span></div>
+      <div class="ev"><b>1980</b><span>First winter ascent by the Polish "Ice Warriors"</span></div>
+      <div class="ev dark"><b>1996</b><span>The <i>Into Thin Air</i> storm. 8 die in one night</span></div>
+      <div class="ev dark"><b>2014–15</b><span>Icefall avalanche, then the earthquake. 35 lives in two seasons</span></div>
+      <div class="ev dark"><b>2019</b><span>The queue photograph. 11 die in the crowded window</span></div>
+      <div class="ev"><b>2023</b><span>A record number of permits issued; a crowded, deadly spring</span></div>
+      <div class="ev"><b>2026</b><span>Kami Rita Sherpa stands on top a 32nd time</span></div>
+    </div>
+  </div>
+
+  <h3>The names</h3>
+  <p class="note">TWENTY-TWO PEOPLE THE MOUNTAIN REMEMBERS · PORTRAITS: WIKIMEDIA COMMONS</p>
+  <div class="names">
+    <div class="cat"><span>THE PIONEERS</span><span class="navs"><button class="pv" aria-label="Scroll back">&#8249;</button><button class="nx" aria-label="Scroll forward">&#8250;</button></span></div>
+    <div class="prow">
+      <div class="pers"><div class="ph" data-bg="/assets/people/tenzing.jpg"></div><div class="pt"><b>Tenzing Norgay</b><span>FIRST ON TOP · 1953</span><p>Attempted Everest six times over eighteen years before the climb that worked. On 29 May 1953, with Hillary, he stood where no one ever had. Born in the Khumbu, he became the most celebrated Sherpa in history and founded a climbing school in Darjeeling.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/hillary.jpg"></div><div class="pt"><b>Edmund Hillary</b><span>FIRST ON TOP · 1953</span><p>The New Zealand beekeeper who shared the first ascent, then spent his life repaying it: schools, hospitals and the Lukla airstrip for the villages below. He later reached both poles, the only person of his time to stand at all three.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/mallory.jpg"></div><div class="pt"><b>George Mallory</b><span>BECAUSE IT&rsquo;S THERE · 1924</span><p>Led three of the earliest attempts and gave mountaineering its most famous answer when asked why. He vanished near the summit in 1924. His body was found in 1999, but whether he reached the top first remains the mountain&rsquo;s oldest question.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/irvine.jpg"></div><div class="pt"><b>Andrew Irvine</b><span>LOST WITH MALLORY · 1924</span><p>The 22-year-old Oxford engineer who kept the temperamental oxygen sets alive. He disappeared beside Mallory high on the ridge. The camera they carried, still unfound, is the mountain&rsquo;s great missing witness.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/hunt.jpg" style="--pos:0%"></div><div class="pt"><b>John Hunt</b><span>THE LEADER · 1953</span><p>Ran the 1953 expedition like a military operation and chose the pair who went to the top. He carried loads to 8,350 metres himself, then turned back so they could finish. Britain made him a lord for it.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/shipton.jpg"></div><div class="pt"><b>Eric Shipton</b><span>THE SCOUT · 1951</span><p>Found the southern route through the Khumbu Icefall in 1951, the line almost everyone has climbed since. He was passed over as leader of the 1953 expedition for being too much the wandering explorer, too little the organiser.</p></div></div>
+    </div>
+    <div class="cat"><span>THE FIRSTS</span><span class="navs"><button class="pv" aria-label="Scroll back">&#8249;</button><button class="nx" aria-label="Scroll forward">&#8250;</button></span></div>
+    <div class="prow">
+      <div class="pers"><div class="ph" data-bg="/assets/people/messner.jpg"></div><div class="pt"><b>Reinhold Messner</b><span>NO OXYGEN · 1978</span><p>Proved with Peter Habeler that the summit could be reached on lungs alone. Two years later he returned and climbed it again entirely solo, still without oxygen. He would become the first to climb all fourteen 8,000-metre peaks.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/tabei.jpg"></div><div class="pt"><b>Junko Tabei</b><span>FIRST WOMAN · 1975</span><p>Led the first all women expedition to the mountain. An avalanche buried her camp twelve days before the summit; she was dug out unconscious, recovered, and finished the climb. She went on to summit the highest peak on every continent.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/habeler.jpg"></div><div class="pt"><b>Peter Habeler</b><span>NO OXYGEN · 1978</span><p>Climbed beside Messner on the day bottled oxygen became optional, then descended from the summit to the South Col in barely an hour, terrified his mind was slipping away without it.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/wielicki.jpg"></div><div class="pt"><b>Krzysztof Wielicki</b><span>FIRST IN WINTER · 1980</span><p>Summited on 17 February 1980 with Leszek Cichy, in jet-stream cold no one had endured before. He went on to climb all fourteen 8,000ers, several of them in winter, a season he made his own.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/weihenmayer.jpg"></div><div class="pt"><b>Erik Weihenmayer</b><span>FIRST BLIND ASCENT · 2001</span><p>Blind since his early teens, he reached the summit following the sound of a bell tied to the climber ahead. He later went on to complete the Seven Summits.</p></div></div>
+    </div>
+    <div class="cat"><span>THE RECORD HOLDERS</span><span class="navs"><button class="pv" aria-label="Scroll back">&#8249;</button><button class="nx" aria-label="Scroll forward">&#8250;</button></span></div>
+    <div class="prow">
+      <div class="pers"><div class="ph" data-bg="/assets/people/kamirita.jpg" style="--pos:42%"></div><div class="pt"><b>Kami Rita Sherpa</b><span>MOST ASCENTS · 32 AND COUNTING</span><p>A guide from Thame with more ascents than anyone alive. Most were working climbs, fixing the ropes and breaking trail ahead of paying clients. He first summited in 1994 and still returns to the mountain every spring.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/purja.jpg" style="--pos:6%"></div><div class="pt"><b>Nirmal Purja</b><span>14 PEAKS IN 6 MONTHS · 2019</span><p>The former Gurkha and special-forces soldier whose photograph of 200 climbers queued on the summit ridge became the defining image of the crowds. That same year he climbed all fourteen 8,000-metre peaks in six months, shattering a mark that had previously taken nearly eight years.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/apa.jpg"></div><div class="pt"><b>Apa Sherpa</b><span>21 ASCENTS · 1990 TO 2011</span><p>Held the record across two decades of guiding. He now campaigns on climate from Utah, telling audiences that the snow-and-ice route he first knew is turning to bare rock and meltwater.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/angrita.jpg"></div><div class="pt"><b>Ang Rita Sherpa</b><span>TEN TIMES, NO OXYGEN</span><p>The Snow Leopard summited ten times without ever once using bottled gas, including the first winter ascent made without oxygen. No climber has matched that tally on lungs alone.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/miura.jpg"></div><div class="pt"><b>Yuichiro Miura</b><span>OLDEST ON TOP · 2013</span><p>Skied down from the South Col in 1970 with a parachute for a brake, a stunt filmed for an Oscar-winning documentary. In 2013, after heart surgery, he came back and reached the summit at the age of 80.</p></div></div>
+    </div>
+    <div class="cat"><span>GIVEN TO THE MOUNTAIN</span><span class="navs"><button class="pv" aria-label="Scroll back">&#8249;</button><button class="nx" aria-label="Scroll forward">&#8250;</button></span></div>
+    <div class="prow">
+      <div class="pers"><div class="ph" data-bg="/assets/people/robhall.jpg"></div><div class="pt"><b>Rob Hall</b><span>THE GUIDE · 1996</span><p>Refused to leave a failing client near the summit as the 1996 storm closed in. He survived a night in the open at 8,750 metres and spoke by radio to his pregnant wife in New Zealand before the cold took him.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/fischer.jpg"></div><div class="pt"><b>Scott Fischer</b><span>MOUNTAIN MADNESS · 1996</span><p>The charismatic Seattle guide who ran the rival expedition and died in the same storm as Rob Hall, high on the mountain, after seeing his clients down. His story anchored the book <i>Into Thin Air</i>.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/boukreev.jpg"></div><div class="pt"><b>Anatoli Boukreev</b><span>THE RESCUER · 1996</span><p>Walked back out into the whiteout three times in a single night and pulled three climbers from the snow, an act of endurance the American Alpine Club later honoured. Annapurna took him just over a year later.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/babuchiri.jpg"></div><div class="pt"><b>Babu Chiri Sherpa</b><span>21 HOURS ON THE SUMMIT · 1999</span><p>Spent a night on the summit without oxygen, a feat never repeated, and once climbed from Base Camp to the top in under seventeen hours. A crevasse near Camp II took him in 2001, on his eleventh expedition.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/pasanglhamu.jpg"></div><div class="pt"><b>Pasang Lhamu Sherpa</b><span>FIRST NEPALI WOMAN · 1993</span><p>Reached the summit on her fourth attempt, defying expectation in her own country, and died on the descent. Nepal made her a national heroine, put her face on a stamp and named a peak and a highway for her.</p></div></div>
+      <div class="pers"><div class="ph" data-bg="/assets/people/steck.jpg"></div><div class="pt"><b>Ueli Steck</b><span>THE SWISS MACHINE · 2017</span><p>The fastest alpinist of his era, famous for speed-soloing the great alpine north faces. He was acclimatising for an Everest to Lhotse traverse without oxygen when he fell on neighbouring Nuptse in 2017.</p></div></div>
+    </div>
+  </div>
+
+  <div class="maker">
+  <p class="eyebrow">EPILOGUE II · ONE PERSON, EVERY LOAD · <b>THE MAKER</b></p>
+  <h2>The other <em>ascent</em></h2>
+  <p class="lede">This mountain was climbed twice: once on screen, and once at a desk, by one person carrying every load. Researcher, cartographer, art director, lighting artist, data editor, engineer. No template, no team.</p>
+  <div class="mgrid">
+    <div class="mcard">
+      <div class="ph" role="img" aria-label="Portrait of Suraj Viregaonkar"></div>
+      <div class="pt">
+        <div class="mhead">
+        <div>
+        <b>Suraj Viregaonkar<span class="ctry">, IN<svg class="inflag" viewBox="0 0 24 16" role="img" aria-label="India"><defs><clipPath id="inclip"><rect width="24" height="16" rx="2.5"/></clipPath></defs><g clip-path="url(#inclip)"><rect width="24" height="16" fill="#f3f6fa"/><rect width="24" height="5.33" fill="#f5993d"/><rect y="10.67" width="24" height="5.33" fill="#128807"/><circle cx="12" cy="8" r="1.7" fill="none" stroke="#1a4b9c" stroke-width=".7"/></g></svg></span></b>
+        <span class="role">Product designer · Product manager · AI-native builder · Founder</span>
+        </div>
+        <a class="hire" href="mailto:viregaonkar@gmail.com?subject=Project%20inquiry%20via%20Everest">Start a project</a>
+        </div>
+        <p>A professional who builds whatever the brief demands: strategy, design, code, film, sound. Years of shipped products stand behind him; Everest is the latest, from idea to internet, alone. The artist in him is why it looks like this.</p>
+        <div class="mstats">
+          <div class="ms"><i>10</i><em>disciplines, one brain</em></div>
+          <div class="ms"><i>0&rarr;1</i><em>his native habitat</em></div>
+          <div class="ms"><i class="inf">&infin;</i><em>appetite for new domains</em></div>
+          <div class="ms"><i>1</i><em>promise: it ships</em></div>
+        </div>
+        <div class="mfoot">
+          <ul class="chips avlc"><li>Works worldwide</li><li>Projects</li><li>Retainers</li><li>Full-time</li><li>Advisory</li></ul>
+          <p class="cta">
+              <a href="https://suraj.work" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.5 3a17 17 0 0 1 0 18" /></svg>suraj.work</a>
+              <a href="https://www.linkedin.com/in/viregaonkar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg>LinkedIn</a>
+              <a href="mailto:viregaonkar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg>Email</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="chartbox svcx">
+      <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" /></svg>WHAT TO THROW AT HIM</div>
+      <div class="svv vC"><div class="sved"><div class="svedn">01</div><div class="svedh">Bring a brand that needs to be felt</div><div class="svedr">and get <b>a page you feel, not browse</b>: concept, design, build and score</div></div><div class="sved"><div class="svedn">02</div><div class="svedh">Bring an idea with no product yet</div><div class="svedr">and watch it go <b>zero to one</b>, first sketch to shipped</div></div><div class="sved"><div class="svedn">03</div><div class="svedh">Bring a product that leaks users</div><div class="svedr">and get <b>the audit</b>: friction found, flows rebuilt, until it converts</div></div><div class="sved"><div class="svedn">04</div><div class="svedh">Bring a launch with no plan</div><div class="svedr">and get <b>the product manager</b>: positioning, roadmap, go to market</div></div><div class="sved"><div class="svedn">05</div><div class="svedh">Bring something uncategorisable</div><div class="svedr">his favourite kind of brief. <a href="mailto:viregaonkar@gmail.com?subject=Something%20uncategorisable">Say hello</a> and find out</div></div></div>
+    </div>
+    <div class="chartbox mkg">
+    <div class="t"><svg class="hi" style="color:#d8b787" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14h14v-9h-14v16" /></svg>THE EXPEDITION BEHIND THE EXPEDITION</div>
+    <div class="mkv v1"><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" /> <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" /> <path d="M9.7 17l4.6 0" /></svg><span>The idea</span></div><ul class="mkrpts"><li>The full climb, Lukla to summit, told in one continuous scroll</li><li>No menus, no chapters, nothing to hunt for: you simply keep climbing</li><li>Part documentary, part expedition film, finished in one sitting</li></ul></div><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span>The route</span></div><ul class="mkrpts"><li>Every screen is a product decision: what earns attention, what yields, what waits</li><li>Cards and controls step aside whenever the scenery deserves the full frame</li><li>Scroll speed is choreographed: dangerous passages crawl, the summit turns slowly</li></ul></div><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></svg><span>The light</span></div><ul class="mkrpts"><li>The mountain is lit like a film set: one sun, real god rays, deep shadows</li><li>Dawn, noon and dusk graded like film, never left to simulation</li><li>Text labels sense the daylight behind them and recolour to stay readable</li></ul></div><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></svg><span>The film</span></div><ul class="mkrpts"><li>Press Experience and the whole journey plays itself, runway to summit</li><li>Letterboxed, scored and seekable, with the soundtrack carrying the story</li><li>A page that becomes cinema for visitors who want to lean back</li></ul></div><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M9 17v-13h10v13" /> <path d="M9 8h10" /></svg><span>The score</span></div><ul class="mkrpts"><li>Six acts of original music, one for each stretch of the climb</li><li>The click that opens the site is also the first beat of the score</li><li>As you climb higher, the music changes acts with the altitude</li></ul></div><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /></svg><span>The craft</span></div><ul class="mkrpts"><li>The site measures your device every frame and tunes its picture to match</li><li>The headline typeface was corrected letter by letter until it sat perfectly</li><li>Invisible work everywhere: what stays visible is only the feeling</li></ul></div><div class="mkrow dark"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /> <path d="M12 16h.01" /></svg><span>The icefall</span></div><ul class="mkrpts"><li>The ledger hides the whole mountain behind a wall of frosted glass</li><li>Fidelity no eye can catch there, so the instant it fills the screen, the unseen work stops</li><li>The glass looks the same, the frame rate soars, and the world keeps breathing behind it</li></ul></div><div class="mkrow"><div class="mkrname"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612" /> <path d="M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2" /></svg><span>The summit</span></div><ul class="mkrpts"><li>Ten disciplines, zero templates, zero teams: one pair of hands throughout</li><li>A real mountain and seventy years of its history, in one browser tab</li><li>The next expedition could be yours: the button above is waiting</li></ul></div></div>
+    </div>
+  </div>
+  </div>
+  <footer class="footer">
+    <div class="fgrid">
+      <div class="fb">
+        <p class="fmark">✦</p>
+        <b class="fwm">Everest <em>the ascent</em></b>
+        <p class="fby">A solo expedition: designed, researched &amp; built by Suraj Viregaonkar</p>
+      </div>
+      <div class="fs" id="sources">
+        <span class="fh">Sources</span>
+        <p><b>Route &amp; figures</b> · <a href="https://www.himalayandatabase.com" target="_blank" rel="noopener">Himalayan Database</a> · <a href="https://www.tourism.gov.np" target="_blank" rel="noopener">Nepal Ministry of Tourism</a> · <a href="https://www.alanarnette.com" target="_blank" rel="noopener">alanarnette.com</a> · operator and press reports · current to the 2025 season</p>
+        <p><b>Terrain &amp; imagery</b> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> (Mapzen: SRTM, ASTER, GMTED, NED) · <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> World Imagery (Maxar)</p>
+        <p><b>Portraits</b> · <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, respective licences</p>
+      </div>
+      <div class="fl">
+        <span class="fh">The maker</span>
+        <p>Commissions open, worldwide</p>
+        <div class="flinks">
+          <a href="https://suraj.work" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.5 3a17 17 0 0 1 0 18" /></svg>suraj.work</a>
+          <a href="https://www.linkedin.com/in/viregaonkar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></svg>LinkedIn</a>
+          <a href="mailto:viregaonkar@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></svg>viregaonkar@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <p class="fcp">© 2026 Suraj Viregaonkar · All rights reserved · 27.99° N · 86.93° E</p>
+      <button id="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></svg>Back down the mountain</button>
+    </div>
+  </footer>
+</section>
+</main>
+<div id="tip" aria-hidden="true"></div>
+
+<div id="fallback" role="alert">This experience needs WebGL. Please open it in a modern browser with hardware acceleration enabled.</div>
+
+<!-- awwwards Honorable Mention ribbon (official snippet, unmodified) -->
+<div id="awwwards" style="position: fixed; z-index: 12; transform: translateY(-50%); top: 50%; right: 0"><a href="https://www.awwwards.com/sites/everest-the-ascent" target="_blank"><svg width="53.08" height="171.358"><path class="js-color-bg" fill="white" d="M0 0h53.08v171.358H0z"></path><g class="js-color-text" fill="black"><path d="M20.047 153.665v-1.9h3.888v-4.093h-3.888v-1.9h10.231v1.9h-4.59v4.093h4.59v1.9zM29.898 142.236c-.331.565-.784.997-1.359 1.294s-1.222.446-1.944.446c-.721 0-1.369-.149-1.943-.446a3.316 3.316 0 0 1-1.36-1.294c-.331-.564-.497-1.232-.497-2.002s.166-1.438.497-2.002a3.316 3.316 0 0 1 1.36-1.294c.574-.297 1.223-.445 1.943-.445.723 0 1.369.148 1.944.445a3.307 3.307 0 0 1 1.359 1.294c.331.564.497 1.232.497 2.002s-.166 1.438-.497 2.002m-1.703-3.347c-.435-.33-.967-.496-1.601-.496-.633 0-1.166.166-1.601.496-.433.332-.649.78-.649 1.346 0 .564.217 1.013.649 1.345.435.331.968.497 1.601.497.634 0 1.166-.166 1.601-.497.435-.332.649-.78.649-1.345.001-.566-.214-1.014-.649-1.346M22.911 134.852v-1.813h1.186a3.335 3.335 0 0 1-.951-1.009 2.423 2.423 0 0 1-.352-1.271c0-.682.19-1.229.57-1.645.381-.413.932-.621 1.652-.621h5.262v1.812h-4.721c-.419 0-.727.096-.921.285-.195.19-.292.447-.292.769 0 .302.115.58.35.833.234.254.577.458 1.03.613.454.156.993.234 1.616.234h2.938v1.813h-7.367zM29.898 125.136a3.314 3.314 0 0 1-1.359 1.294c-.575.297-1.222.445-1.944.445-.721 0-1.369-.148-1.943-.445a3.322 3.322 0 0 1-1.36-1.294c-.331-.565-.497-1.232-.497-2.002 0-.771.166-1.438.497-2.003a3.313 3.313 0 0 1 1.36-1.293c.574-.297 1.223-.446 1.943-.446.723 0 1.369.149 1.944.446s1.028.728 1.359 1.293.497 1.232.497 2.003c.001.769-.166 1.436-.497 2.002m-1.703-3.347c-.435-.331-.967-.497-1.601-.497-.633 0-1.166.166-1.601.497-.433.331-.649.778-.649 1.345 0 .564.217 1.013.649 1.344.435.332.968.498 1.601.498.634 0 1.166-.166 1.601-.498.435-.331.649-.779.649-1.344.001-.567-.214-1.014-.649-1.345M22.911 117.75v-1.812h1.199c-.419-.265-.742-.586-.972-.966s-.345-.784-.345-1.213c0-.272.05-.569.146-.892l1.682.336a1.429 1.429 0 0 0-.205.76c0 .576.261 1.048.783 1.418.521.37 1.342.557 2.461.557h2.617v1.812h-7.366zM29.812 111.252c-.391.511-.857.851-1.403 1.016l-.776-1.446c.381-.138.68-.329.893-.577.215-.249.321-.544.321-.885a1.2 1.2 0 0 0-.168-.658c-.112-.175-.294-.263-.548-.263-.225 0-.406.105-.548.313-.142.21-.291.534-.446.973-.019.068-.058.17-.117.307-.224.565-.506 1.004-.848 1.315-.34.313-.779.467-1.314.467-.381 0-.727-.102-1.039-.306a2.185 2.185 0 0 1-.744-.84 2.554 2.554 0 0 1-.279-1.207c0-.497.105-.949.314-1.359.211-.408.506-.725.886-.949l.993 1.082c-.43.292-.644.686-.644 1.184a.84.84 0 0 0 .154.504.471.471 0 0 0 .401.212c.176 0 .338-.103.49-.307.15-.205.334-.604.547-1.199.205-.564.474-1.001.805-1.308.332-.308.756-.46 1.271-.46.721 0 1.299.229 1.732.687s.65 1.057.65 1.797c.001.759-.194 1.396-.583 1.907M35.481 17.006l-4.782 14.969h-3.266l-2.584-9.682-2.584 9.682h-3.268l-4.782-14.969h3.713l2.673 10.276 2.525-10.276h3.445l2.524 10.276 2.674-10.276zM37.978 27.163c1.426 0 2.496 1.068 2.496 2.495 0 1.425-1.07 2.495-2.496 2.495-1.425 0-2.494-1.07-2.494-2.495-.001-1.427 1.069-2.495 2.494-2.495"></path></g></svg></a></div>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d232a7cd88f249faad3918b4558d08ce"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
